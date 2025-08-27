@@ -18,6 +18,7 @@ class ImageInfo:
     version: str
     architecture: str
     checksum_url: Optional[str] = None
+    checksum: Optional[str] = None
     cloud_init: bool = True
 
 
@@ -81,6 +82,7 @@ class Config:
                 version=image_data["version"],
                 architecture=image_data["architecture"],
                 checksum_url=image_data.get("checksum_url"),
+                checksum=image_data.get("checksum"),
                 cloud_init=image_data.get("cloud_init", True),
             )
 

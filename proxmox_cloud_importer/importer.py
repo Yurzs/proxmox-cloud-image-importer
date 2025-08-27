@@ -112,7 +112,7 @@ class CloudImageImporter:
 
         # Skip download if file already exists and is valid
         if output_path.exists():
-            if verify_checksum and image_info.checksum_url:
+            if verify_checksum and (image_info.checksum_url or image_info.checksum):
                 try:
                     if self._verify_checksum(output_path, image_info):
                         logger.info(
@@ -151,7 +151,7 @@ class CloudImageImporter:
         logger.info(f"Downloaded {output_path} ({downloaded_size} bytes)")
 
         # Verify checksum if requested and available
-        if verify_checksum and image_info.checksum_url:
+        if verify_checksum and (image_info.checksum_url or image_info.checksum):
             if not self._verify_checksum(output_path, image_info):
                 output_path.unlink()  # Remove invalid file
                 raise Exception("Checksum verification failed")
@@ -160,16 +160,37 @@ class CloudImageImporter:
         return output_path
 
     def _verify_checksum(self, file_path: Path, image_info: ImageInfo) -> bool:
-        """Verify file checksum against published checksums.
+        """Verify file checksum against published checksums or static checksum.
 
         Args:
             file_path: Path to downloaded file
-            image_info: Image information containing checksum URL
+            image_info: Image information containing checksum URL or static checksum
 
         Returns:
             True if checksum matches, False otherwise
         """
 
+        # If static checksum is provided, use it for verification
+        if image_info.checksum:
+            try:
+                # Determine hash algorithm based on checksum length
+                checksum_length = len(image_info.checksum)
+                if checksum_length == 64:  # SHA256
+                    hash_algo = "sha256"
+                elif checksum_length == 128:  # SHA512
+                    hash_algo = "sha512"
+                else:
+                    logger.warning(f"Unknown checksum format, assuming SHA256")
+                    hash_algo = "sha256"
+                
+                calculated_checksum = self._calculate_file_hash(file_path, hash_algo)
+                return calculated_checksum.lower() == image_info.checksum.lower()
+                
+            except Exception as e:
+                logger.error(f"Error verifying static checksum: {e}")
+                return False
+
+        # Fall back to checksum URL verification if no static checksum
         if not image_info.checksum_url:
             return True  # No checksum to verify
 
