@@ -198,6 +198,14 @@ def download(
     image_info = config.images[image_id]
 
     console.print(Panel.fit(f"Downloading {image_info.name}", style="green"))
+    
+    # Remind user not to close the tab during download
+    console.print(Panel.fit(
+        "⚠️  Please do not close this web UI shell tab during download!\n"
+        "The download process may take several minutes depending on image size and network speed.",
+        style="yellow",
+        title="Important"
+    ))
 
     with Progress(
         SpinnerColumn(),
@@ -278,6 +286,15 @@ def import_image(
     console.print(f"VM ID: {vm_id}")
     console.print(f"Storage: {storage}")
     console.print(f"Template Name: {template_name}")
+
+    # Remind user not to close the tab during import process
+    console.print(Panel.fit(
+        "⚠️  Please do not close this web UI shell tab during the import process!\n"
+        "This operation includes downloading the image and importing it to Proxmox,\n"
+        "which may take several minutes to complete.",
+        style="yellow",
+        title="Important"
+    ))
 
     with Progress(
         SpinnerColumn(),
