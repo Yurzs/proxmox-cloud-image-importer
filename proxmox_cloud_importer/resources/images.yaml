@@ -64,6 +64,72 @@ images:
     architecture: "x86_64"
     checksum_url: "https://download.rockylinux.org/pub/rocky/9/images/x86_64/CHECKSUM"
     cloud_init: true
+    
+  fedora_39:
+    name: "Fedora 39"
+    description: "Fedora 39 Cloud Base Image"
+    url: "https://dl.fedoraproject.org/pub/fedora/linux/releases/39/Cloud/x86_64/images/Fedora-Cloud-Base-39-1.5.x86_64.qcow2"
+    format: "qcow2"
+    os_type: "fedora"
+    version: "39"
+    architecture: "x86_64"
+    checksum_url: "https://dl.fedoraproject.org/pub/fedora/linux/releases/39/Cloud/x86_64/images/Fedora-Cloud-39-1.5-x86_64-CHECKSUM"
+    cloud_init: true
+    
+  fedora_coreos:
+    name: "Fedora CoreOS"
+    description: "Fedora CoreOS Stable Release"
+    url: "https://builds.coreos.fedoraproject.org/prod/streams/stable/builds/42.20250807.20.0/x86_64/fedora-coreos-42.20250807.20.0-qemu.x86_64.qcow2.xz"
+    format: "qcow2"
+    os_type: "fedora-coreos"
+    version: "42"
+    architecture: "x86_64"
+    checksum_url: "https://builds.coreos.fedoraproject.org/prod/streams/stable/builds/42.20250807.20.0/x86_64/fedora-coreos-42.20250807.20.0-qemu.x86_64.qcow2.xz.sig"
+    cloud_init: false
+    
+  opensuse_leap_15_6:
+    name: "openSUSE Leap 15.6"
+    description: "openSUSE Leap 15.6 Cloud Image"
+    url: "https://download.opensuse.org/repositories/Cloud:/Images:/Leap_15.6/images/openSUSE-Leap-15.6.x86_64-NoCloud.qcow2"
+    format: "qcow2"
+    os_type: "opensuse"
+    version: "15.6"
+    architecture: "x86_64"
+    checksum_url: "https://download.opensuse.org/repositories/Cloud:/Images:/Leap_15.6/images/openSUSE-Leap-15.6.x86_64-NoCloud.qcow2.sha256"
+    cloud_init: true
+    
+  oracle_linux_9:
+    name: "Oracle Linux 9"
+    description: "Oracle Linux 9 Cloud Image"
+    url: "https://yum.oracle.com/templates/OracleLinux/OL9/u5/x86_64/OL9U5_x86_64-kvm-b255.qcow2"
+    format: "qcow2"
+    os_type: "oracle"
+    version: "9.5"
+    architecture: "x86_64"
+    checksum_url: "https://yum.oracle.com/templates/OracleLinux/OL9/u5/x86_64/OL9U5_x86_64-kvm-b255.qcow2.checksum"
+    cloud_init: true
+    
+  oracle_linux_8:
+    name: "Oracle Linux 8"
+    description: "Oracle Linux 8 Cloud Image"
+    url: "https://yum.oracle.com/templates/OracleLinux/OL8/u10/x86_64/OL8U10_x86_64-kvm-b255.qcow2"
+    format: "qcow2"
+    os_type: "oracle"
+    version: "8.10"
+    architecture: "x86_64"
+    checksum_url: "https://yum.oracle.com/templates/OracleLinux/OL8/u10/x86_64/OL8U10_x86_64-kvm-b255.qcow2.checksum"
+    cloud_init: true
+    
+  arch_linux:
+    name: "Arch Linux"
+    description: "Arch Linux Cloud Image"
+    url: "https://geo.mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-cloudimg.qcow2"
+    format: "qcow2"
+    os_type: "arch"
+    version: "rolling"
+    architecture: "x86_64"
+    checksum_url: "https://geo.mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-cloudimg.qcow2.SHA256"
+    cloud_init: true
 
 # Configuration for Proxmox storage and defaults
 proxmox:
