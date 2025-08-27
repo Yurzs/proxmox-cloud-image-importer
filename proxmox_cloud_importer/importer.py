@@ -303,7 +303,10 @@ class CloudImageImporter:
             unused_disk = None
             for line in vm_config.split("\n"):
                 if line.startswith("unused") and storage in line:
-                    unused_disk = line.split(":")[1].strip()
+                    # Extract the full volume ID after "unused[n]: "
+                    parts = line.split(":", 1)  # Split only on first colon
+                    if len(parts) >= 2:
+                        unused_disk = parts[1].strip()
                     break
 
             if unused_disk:
