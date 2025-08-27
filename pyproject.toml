@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "proxmox-cloud-importer"
-version = "0.1.2"
+version = "0.1.5"
 description = "CLI tool for importing cloud images to Proxmox server"
 authors = [{name = "Yury Sokov", email = "me@yurzs.dev"}]
 readme = "README.md"
